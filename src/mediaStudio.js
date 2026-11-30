@@ -301,7 +301,22 @@ function mountMediaStudio(stageEl, topic) {
   let elapsed = 0;
   let lastFrameMs = performance.now();
   let rafId = 0;
-  const resolveAssetUrl = (u) => u.startsWith("/src/") ? `.${u}` : u;
+  const resolveAssetUrl = (u) => {
+    if (!u) return "";
+    if (u.startsWith("/src/")) return `.${u}`;
+    return u;
+  };
+  const attachImgFallback = (im, rawUrl) => {
+    if (!im || !rawUrl) return;
+    im.addEventListener("error", () => {
+      if (im.dataset.fallbackDone) return;
+      im.dataset.fallbackDone = "1";
+      const cleanName = String(rawUrl).split("/").pop()?.split("?")[0] || "";
+      if (cleanName) {
+        im.src = `./src/assets/images/${cleanName}`;
+      }
+    });
+  };
   const resolvedImageUrl = resolveAssetUrl(spec.imageUrl);
   const hasXray = Boolean(spec.supportsXray && spec.xrayImageUrl);
   const resolvedXrayUrl = hasXray ? resolveAssetUrl(spec.xrayImageUrl) : "";
@@ -310,6 +325,7 @@ function mountMediaStudio(stageEl, topic) {
     Object.entries(spec.extraImages).forEach(([key, url]) => {
       const im = new Image();
       im.referrerPolicy = "no-referrer";
+      attachImgFallback(im, url);
       im.src = resolveAssetUrl(url);
       extraImgMap[key] = im;
     });
@@ -445,6 +461,10 @@ function mountMediaStudio(stageEl, topic) {
   const cameraEl = stageEl.querySelector("[data-ms-camera]");
   const imgEl = stageEl.querySelector(".ms-stage-img");
   const splitImgEl = stageEl.querySelector("[data-ms-split-img]");
+  attachImgFallback(imgEl, spec.imageUrl);
+  if (splitImgEl && spec.xrayImageUrl) {
+    attachImgFallback(splitImgEl, spec.xrayImageUrl);
+  }
   const splitLineEl = stageEl.querySelector("[data-ms-split-line]");
   const canvasEl = stageEl.querySelector("[data-ms-canvas]");
   const leadersSvg = stageEl.querySelector("[data-ms-leaders]");
