@@ -1,0 +1,6 @@
+{
+  "name": "منصة الدكتور ياسر ضياء الأسدي | Complete Edentulism Classification",
+  "description": "أكاديمية الدكتور ياسر ضياء الأسدي التفاعلية لطب وجراحة الفم والأسنان - تصنيف المرضى عديمي الأسنان كلياً (Prosthodontics 5th Year - Lecture 1)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
