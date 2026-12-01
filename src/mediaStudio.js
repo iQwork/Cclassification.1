@@ -308,12 +308,24 @@ function mountMediaStudio(stageEl, topic) {
   };
   const attachImgFallback = (im, rawUrl) => {
     if (!im || !rawUrl) return;
+    const rawFile = String(rawUrl).split("/").pop()?.split("?")[0] || "";
+    const cleanName = rawFile.replace(/-[A-Za-z0-9_-]{8}(\.[a-zA-Z0-9]+)$/, "$1");
+    if (!cleanName) return;
+    const candidates = [
+      `./images/${cleanName}`,
+      `./src/assets/images/${cleanName}`,
+      `./public/images/${cleanName}`,
+      `/images/${cleanName}`,
+      `/src/assets/images/${cleanName}`
+    ];
+    let attempt = 0;
     im.addEventListener("error", () => {
-      if (im.dataset.fallbackDone) return;
-      im.dataset.fallbackDone = "1";
-      const cleanName = String(rawUrl).split("/").pop()?.split("?")[0] || "";
-      if (cleanName) {
-        im.src = `./src/assets/images/${cleanName}`;
+      while (attempt < candidates.length) {
+        const nextUrl = candidates[attempt++];
+        if (im.getAttribute("src") !== nextUrl && !im.src.endsWith(nextUrl.replace(/^\./, ""))) {
+          im.src = nextUrl;
+          return;
+        }
       }
     });
   };
@@ -324,7 +336,6 @@ function mountMediaStudio(stageEl, topic) {
   if (spec.extraImages) {
     Object.entries(spec.extraImages).forEach(([key, url]) => {
       const im = new Image();
-      im.referrerPolicy = "no-referrer";
       attachImgFallback(im, url);
       im.src = resolveAssetUrl(url);
       extraImgMap[key] = im;
@@ -348,7 +359,7 @@ function mountMediaStudio(stageEl, topic) {
           src="${resolvedImageUrl}"
           alt="${spec.imageAlt.replace(/"/g, "&quot;")}"
           class="ms-stage-img"
-          referrerpolicy="no-referrer"
+          decoding="async"
           draggable="false"
         />
         ${hasXray ? `<img
@@ -356,7 +367,7 @@ function mountMediaStudio(stageEl, topic) {
                 alt="Panoramic Dental Radiograph"
                 class="ms-stage-img ms-split-xray-img"
                 data-ms-split-img
-                referrerpolicy="no-referrer"
+                decoding="async"
                 draggable="false"
               />` : ""}
       </div>

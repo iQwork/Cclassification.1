@@ -28,6 +28,10 @@ export default defineConfig(() => {
           }
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            const cnameSrc = path.resolve(__dirname, 'CNAME');
+            if (fs.existsSync(cnameSrc)) {
+              fs.copyFileSync(cnameSrc, path.join(distDir, 'CNAME'));
+            }
           }
         },
       },
