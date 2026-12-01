@@ -1,10 +1,12 @@
-const IMG_CLASS1 = new URL("./assets/images/prostho_edentulous_class1_ideal_1796070582651.jpg", import.meta.url).href;
-const IMG_OPG_GOOD = new URL("./assets/images/prostho_opg_bone_height_real_1796070583709.jpg", import.meta.url).href;
-const IMG_OPG_SEVERE = new URL("./assets/images/prostho_opg_severe_resorption_1796070583791.jpg", import.meta.url).href;
-const IMG_MAXILLA = new URL("./assets/images/prostho_maxilla_type_a_clean_1796070584741.jpg", import.meta.url).href;
-const IMG_MUSCLES = new URL("./assets/images/prostho_mandible_mucosa_exam_1796070584723.jpg", import.meta.url).href;
-const IMG_MM = new URL("./assets/images/prostho_maxillomandibular_classes_1796069140252.jpg", import.meta.url).href;
-const IMG_CLASS4 = new URL("./assets/images/prostho_class4_severe_atrophy_1796070586303.jpg", import.meta.url).href;
+import {
+  IMG_CLASS1,
+  IMG_OPG_GOOD,
+  IMG_OPG_SEVERE,
+  IMG_MAXILLA,
+  IMG_MUSCLES,
+  IMG_MM,
+  IMG_CLASS4
+} from "./data/studioImages.js";
 
 function lbl(st, txt) {
   return st.labelsVisible ? txt : "";

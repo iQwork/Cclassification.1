@@ -307,7 +307,7 @@ function mountMediaStudio(stageEl, topic) {
     return u;
   };
   const attachImgFallback = (im, rawUrl) => {
-    if (!im || !rawUrl) return;
+    if (!im || !rawUrl || String(rawUrl).startsWith("data:")) return;
     const rawFile = String(rawUrl).split("/").pop()?.split("?")[0] || "";
     const cleanName = rawFile.replace(/-[A-Za-z0-9_-]{8}(\.[a-zA-Z0-9]+)$/, "$1");
     if (!cleanName) return;
